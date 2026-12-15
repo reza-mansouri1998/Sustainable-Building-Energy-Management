@@ -1,0 +1,5 @@
+check,passed,check_id
+"Upstream manifests, configurations and artifact hashes",True,upstream_integrity
+"Reference metrics, classification counts and historical anomaly handoff",True,reference_classification_handoff
+"Site, asset, event and monthly accounting reconciliation",True,accounting_reconciliation
+Shared sensitivity cohorts and incremental PV,True,sensitivity_cohorts

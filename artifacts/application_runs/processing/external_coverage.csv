@@ -1,0 +1,3 @@
+Dataset,Manifest rows,Status,2023 matched timestamps,Expected,Coverage (%)
+electricity_prices,8760,Calendar coverage checked,8760,8760,100.0
+carbon_intensity,35032,Calendar coverage checked,35032,35040,99.9771689497717

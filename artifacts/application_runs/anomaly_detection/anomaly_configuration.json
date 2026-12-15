@@ -1,0 +1,89 @@
+{
+  "choices": {
+    "office_kw": "Contextual Q99",
+    "ventilation_kw": "Global quantile (matched alert rate)",
+    "lobby_kw": "DBSCAN",
+    "pv_kw": "DBSCAN"
+  },
+  "detector_specs": {
+    "office_kw": {
+      "target": "office_kw",
+      "method": "Quantile baseline",
+      "name": "Contextual Q99",
+      "light": 0,
+      "floor_kw": 0.5708128613333334,
+      "quantile": 0.99,
+      "scheme": "contextual",
+      "persistence": 1,
+      "thresholds": {
+        "0": 4.224561611974008,
+        "1": 11.611162415694876
+      },
+      "context_counts": {
+        "0": 5664,
+        "1": 3168
+      },
+      "global_threshold": 8.910537082006847,
+      "calibration_end": "2022-09-30T22:00:00+00:00"
+    },
+    "ventilation_kw": {
+      "target": "ventilation_kw",
+      "method": "Global quantile (matched alert rate)",
+      "name": "Global quantile (matched alert rate)",
+      "light": 0,
+      "floor_kw": 0.3161451706666667,
+      "cutoff": 1.7966210000000018
+    },
+    "lobby_kw": {
+      "target": "lobby_kw",
+      "method": "DBSCAN",
+      "name": "DBSCAN",
+      "light": 0,
+      "floor_kw": 0.15916742400000003,
+      "score_cutoff": 1.3712873499291849
+    },
+    "pv_kw": {
+      "target": "pv_kw",
+      "method": "DBSCAN",
+      "name": "DBSCAN",
+      "light": 30,
+      "floor_kw": 1.9698280716145817,
+      "score_cutoff": 0.28096635703091216
+    }
+  },
+  "forecast_choices": {
+    "office_kw": "Reduced CatBoost",
+    "ventilation_kw": "Four-week local-slot median",
+    "lobby_kw": "Extra Trees \u00b7 all \u00b7 fixed",
+    "pv_kw": "Irradiance-only linear regression"
+  },
+  "impact_assets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "pv_weather_screen": {
+    "site_coordinates_approx": [
+      50.1,
+      8.8
+    ],
+    "night_conflict_wm2": 30,
+    "flatline_quarters": 8,
+    "flatline_tolerance_wm2": 1,
+    "causal": true
+  },
+  "calibration_start": "2022-06-30T22:00:00+00:00",
+  "calibration_end": "2022-09-30T22:00:00+00:00",
+  "validation_end": "2022-12-31T23:00:00+00:00",
+  "synthetic_seeds": [
+    11,
+    29
+  ],
+  "evaluation_seeds": [
+    43,
+    71
+  ],
+  "energy_estimator": "Positive directional residual times 0.25 h; sensitivity subtracts the quantile cutoff or minimum ML residual gate",
+  "selection_sha256": "8aa3935653ab078f73eb5221caccc35d3a0c3eff7e48698146f4355c7d0a4ab9"
+}

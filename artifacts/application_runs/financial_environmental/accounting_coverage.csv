@@ -1,0 +1,4 @@
+scenario,calendar_quarters,eligible_quarters,coverage
+all_electrical_point,35040,29261,0.835074200913242
+all_electrical_reduced,35040,29261,0.835074200913242
+all_feeders_pv_matched,35040,29261,0.835074200913242

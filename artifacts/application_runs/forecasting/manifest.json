@@ -1,0 +1,66 @@
+{
+  "stage": "forecasting",
+  "status": "complete",
+  "created_utc": "2026-12-15T21:40:51.928551+00:00",
+  "timezone": "UTC",
+  "local_timezone": "Europe/Berlin",
+  "frequency": "15min",
+  "targets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "artifacts": {
+    "anomaly_input.parquet": "c4e69127aae87a3dbba33e3ad245096078a3be5b9ff82a932300d46a43162b0e",
+    "comparison_forecasts.parquet": "e805ba1a219325b1529fe53f44d098e9318df92e595ff373eca995936889f919",
+    "development_forecasts.parquet": "c711355f74c25db27459eefed943ad4187fbf0102f0a471d1049e2279682f1ca",
+    "forecast_configuration.json": "dcfe1c65df139af16f8b9973dbd2f9fefe4dee901c433f7c37c34002ff40fad5",
+    "forecast_models.joblib": "ad705a4ecaa03c7f75fbef278aca75f4a1c81f5eaf4208f9af52616267ada516",
+    "selected_forecasts.parquet": "0aedab731500b55d7db06f4ca75b0aaeb9eac5a971bb70705927d4ec6e8f0ca5",
+    "training_coverage.csv": "ade276bc83707f7f4027392069377c657e466c237cce71bdbd4254af154b425a"
+  },
+  "reproducibility": {
+    "python_version": "3.12.14",
+    "library_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.1",
+      "polars": "2.2.0",
+      "pyarrow": "22.0.0",
+      "scikit-learn": "1.8.0",
+      "catboost": "1.2.10",
+      "joblib": "1.5.3",
+      "scipy": "1.16.0",
+      "threadpoolctl": "3.6.0",
+      "python-dateutil": "2.9.0.post0",
+      "PyYAML": "6.0.4"
+    },
+    "package_source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evaluation/__init__.py": "f24edb21f37e371769e2109fe9df13c49186943e1db44685eb7677bc7cd65fd8",
+      "evaluation/financial_enviromental_impact_evaluation.py": "46b2ee07923f148414b0ab57ac7f4b2e7f1a7743b97f5b18209ac1d75bdf69b7",
+      "evaluation/model_evaluation.py": "4fad42fde2ccba9abdf42c88c5a96ea734630a5eca14b94883a6f8a889e4f108",
+      "ingestion/__init__.py": "7fcfa4e655c3e4e9e811bc4e19d61eac9f4b4adbec26b676838cf7970a81f75f",
+      "ingestion/building_energy_ingestion.py": "f1574d722a7f458e6ee917a865f407f84d449b011d0639516cfa3fe8d85923ff",
+      "ingestion/cloud_connection.py": "2c598e7ff40a7e5fb3432846f3a45d1bd6c93c0c6274562673bcc60db4eb37f8",
+      "ingestion/energy_market_ingestion.py": "b788427002492dc85eb6c0cfc29270635d1cf15f7fe54a0559eea1510d7f29f5",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/end_to_end_pipeline.py": "b49377f21a2debe17d59000892c121be1ec2eca8eaba14ac1870885d7943644b",
+      "processing/__init__.py": "4c33226c85c01cd37cec62c1733140dad1e171e4a742a9b6c4dbcba422492950",
+      "processing/data_preprocessing.py": "21dbd4c22e1515538299eae8dfdccefde39efbdff4b63d6faa2535af46aa8a40",
+      "processing/data_validation.py": "b08ed5f4f571778b7346f84f4e90bec3b857b36ee4194302afbcc6e4447958ca",
+      "processing/feature_engineering.py": "dc6fbe6e9e76155193701c0811a3ad556fdd921b2d0179e48365806e0ff60114",
+      "training/__init__.py": "2f1d45f75e2b76ebf1dc037d6fd165d1f43bab01387b2c98f74533cf5e17f756",
+      "training/anomaly_detection.py": "9c9836c6703ee898baf2b82a7e8cf6b456ab0b228378781a72b4319ac6863179",
+      "training/forecasting.py": "93edcf8188880d43d2a0d6f5a2005267a48adf1bb43efcf94fa006453dc59c7f",
+      "utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utils/config.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utils/exceptions.py": "670f29525ebb696986c64f7e9cd7d2b88972446d0f49466df80dfafb1fec2b58",
+      "utils/logger.py": "11c18819e0023f2673a6a9aa2955263b4f331f44dc6aa0ed08710078bf0a3060"
+    },
+    "git_commit": "05d769a6efbc3cdec33e4e749cf9bfa5e6a1f5cd",
+    "git_dirty": true
+  },
+  "processing_manifest_sha256": "c51748bf677f669eefca606c780aa7dada6c561d8d1b299a3011cb3a25563258",
+  "selection_sha256": "9d84adb6f1c823b9547103e68846506f15a37111a946dd7bcb11abd40aad00fa"
+}

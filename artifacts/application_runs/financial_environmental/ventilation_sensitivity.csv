@@ -1,0 +1,3 @@
+scenario,potential_kwh,capped_kwh,cost_eur,carbon_kg,calendar_quarters,eligible_quarters,coverage,assets
+all_electrical_point,6543.562025178482,4985.643217102731,598.2540131391393,1985.6183407951091,35040,29261,0.835074200913242,office_kw;ventilation_kw;lobby_kw;pv_kw
+without_ventilation,3101.5344203542368,2533.230071974393,283.2382529149521,947.4621241124557,35040,29261,0.835074200913242,office_kw;lobby_kw;pv_kw

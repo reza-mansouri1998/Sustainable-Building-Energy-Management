@@ -1,0 +1,96 @@
+{
+  "stage": "financial_environmental",
+  "status": "complete",
+  "created_utc": "2026-12-15T21:41:21.452958+00:00",
+  "timezone": "UTC",
+  "local_timezone": "Europe/Berlin",
+  "frequency": "15min",
+  "targets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "artifacts": {
+    "accounting_coverage.csv": "6232cda72ce7f776ec30729fe3eb3799b0b4af7f6c2d5ebca2cdcb94cb774210",
+    "accounting_reconciliation.csv": "58532450ab726c7d8282992f3b19337109c0422ac84f596b056fa35a5489c1ba",
+    "asset_energy_summary.csv": "b1aae32e764c5291b709e18b844810ed043296287b348d92a508d9c809a2eeed",
+    "asset_intervals.parquet": "c7c7a28b1b4630437da234fb0f78bfb6a83b0ae18f59de964a8f7685ee91502f",
+    "asset_monthly.csv": "1c765aeb442c90d4f8ce16769770fed4b15d782c5de0945b3801140d3535a22d",
+    "asset_summary.csv": "f284730cceb5b8ac7c76bae38a1923d393da1e5eb4138108d15233983b26db5b",
+    "combined_electrical_comparison.csv": "6e65237247d2d4e2a9902189906326aae8ccb9b036adc65bcaddbfdbf6bda5db",
+    "electrical_accounting_ledger.parquet": "2774cf91c1f9df604ad4f6c55a5785a98483c6b32416f058628d7def6581e39c",
+    "electrical_allocations.parquet": "ced50e874dc6b97daf5cf2ccde84ea568d62abb72bb290ff569d9dfbb68f0291",
+    "electrical_summary.csv": "f284730cceb5b8ac7c76bae38a1923d393da1e5eb4138108d15233983b26db5b",
+    "event_impact.parquet": "8096b0c381bdae7ea1e8b4e60d8a765b619bf0d0ea83b906bbbdef7ff6013839",
+    "factor_coverage.csv": "cdc8aa08bb3845991d267730fe291243252ea07c2e0d6567c9ffbcc721444b5f",
+    "pv_diagnostic_summary.csv": "0f2dbe0e2a260f7ce0d1417e497dd17b0f5b7c413721085920bbecf78f9dcd9e",
+    "review_reliability.csv": "a370b2265830183b4addace26d00b8f4eb8f429414d54b2d6ddc3e11d7a2f9f3",
+    "site_intervals.parquet": "dcc2a01efa3465d73c6d8a35e471b7bd317e0d39258e19418a2f1cf7205d84c0",
+    "site_monthly.csv": "009bad2cdc7e0e7f8c61be8a36017f19f25b8b28d5b83d3a5f5d36e4f36e5d0d",
+    "site_summary.csv": "a9d72d43349517fdbf55b4e792f14224479598d0015785d9b9b3406e96090f02",
+    "ventilation_sensitivity.csv": "aa333f92f1a7560da9413f94f82e5dd2d61a758227dd38390f55f081cda9700c"
+  },
+  "reproducibility": {
+    "python_version": "3.12.14",
+    "library_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.1",
+      "polars": "2.2.0",
+      "pyarrow": "22.0.0",
+      "scikit-learn": "1.8.0",
+      "catboost": "1.2.10",
+      "joblib": "1.5.3",
+      "scipy": "1.16.0",
+      "threadpoolctl": "3.6.0",
+      "python-dateutil": "2.9.0.post0",
+      "PyYAML": "6.0.4"
+    },
+    "package_source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evaluation/__init__.py": "f24edb21f37e371769e2109fe9df13c49186943e1db44685eb7677bc7cd65fd8",
+      "evaluation/financial_enviromental_impact_evaluation.py": "46b2ee07923f148414b0ab57ac7f4b2e7f1a7743b97f5b18209ac1d75bdf69b7",
+      "evaluation/model_evaluation.py": "4fad42fde2ccba9abdf42c88c5a96ea734630a5eca14b94883a6f8a889e4f108",
+      "ingestion/__init__.py": "7fcfa4e655c3e4e9e811bc4e19d61eac9f4b4adbec26b676838cf7970a81f75f",
+      "ingestion/building_energy_ingestion.py": "f1574d722a7f458e6ee917a865f407f84d449b011d0639516cfa3fe8d85923ff",
+      "ingestion/cloud_connection.py": "2c598e7ff40a7e5fb3432846f3a45d1bd6c93c0c6274562673bcc60db4eb37f8",
+      "ingestion/energy_market_ingestion.py": "b788427002492dc85eb6c0cfc29270635d1cf15f7fe54a0559eea1510d7f29f5",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/end_to_end_pipeline.py": "b49377f21a2debe17d59000892c121be1ec2eca8eaba14ac1870885d7943644b",
+      "processing/__init__.py": "4c33226c85c01cd37cec62c1733140dad1e171e4a742a9b6c4dbcba422492950",
+      "processing/data_preprocessing.py": "21dbd4c22e1515538299eae8dfdccefde39efbdff4b63d6faa2535af46aa8a40",
+      "processing/data_validation.py": "b08ed5f4f571778b7346f84f4e90bec3b857b36ee4194302afbcc6e4447958ca",
+      "processing/feature_engineering.py": "dc6fbe6e9e76155193701c0811a3ad556fdd921b2d0179e48365806e0ff60114",
+      "training/__init__.py": "2f1d45f75e2b76ebf1dc037d6fd165d1f43bab01387b2c98f74533cf5e17f756",
+      "training/anomaly_detection.py": "9c9836c6703ee898baf2b82a7e8cf6b456ab0b228378781a72b4319ac6863179",
+      "training/forecasting.py": "93edcf8188880d43d2a0d6f5a2005267a48adf1bb43efcf94fa006453dc59c7f",
+      "utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utils/config.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utils/exceptions.py": "670f29525ebb696986c64f7e9cd7d2b88972446d0f49466df80dfafb1fec2b58",
+      "utils/logger.py": "11c18819e0023f2673a6a9aa2955263b4f331f44dc6aa0ed08710078bf0a3060"
+    },
+    "git_commit": "05d769a6efbc3cdec33e4e749cf9bfa5e6a1f5cd",
+    "git_dirty": true
+  },
+  "upstream_manifest_sha256": {
+    "processing": "c51748bf677f669eefca606c780aa7dada6c561d8d1b299a3011cb3a25563258",
+    "forecasting": "4ee55579250ada38affbb979c5d23dd204d42fa730aa717ffeaa758a3783de91",
+    "anomaly_detection": "bfdcd2c9b7a7c269a6e073976f1389132aed4ee9f853cc9babefeb2671c976b9"
+  },
+  "selection_sha256": "8aa3935653ab078f73eb5221caccc35d3a0c3eff7e48698146f4355c7d0a4ab9",
+  "primary_scenario": "all_electrical_point",
+  "combined_scenario": "all_electrical_point",
+  "combined_matched_feeder_scenario": "all_feeders_pv_matched",
+  "source_sha256": {
+    "data/cache/external/electricity_prices_full.parquet": "c3a62504e5b558a822a1aa97d39111ed774a69d6085c41bd2d816be5ecb3aeee",
+    "data/cache/external/carbon_intensity_full.parquet": "0ce3bc5284b8f7cfcb77a9fdb8af0a25ff3343bcac51ef2871a7822814c4558a"
+  },
+  "impact_assets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "energy_definition": "Conditional positive site-import reduction",
+  "carbon_definition": "Grid-associated CO2 using supplied average factors, not marginal avoided emissions"
+}

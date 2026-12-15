@@ -1,0 +1,30 @@
+check,passed
+No duplicate asset/scenario intervals,True
+Nonnegative capped energy,True
+Positive import cap,True
+Missing eligibility preserved,True
+Signed wholesale arithmetic,True
+Carbon arithmetic,True
+potential_kwh: monthly to annual,True
+capped_kwh: monthly to annual,True
+cost_eur: monthly to annual,True
+carbon_kg: monthly to annual,True
+capped_kwh: asset to site,True
+cost_eur: asset to site,True
+carbon_kg: asset to site,True
+Ventilation sensitivity uses identical cohort,True
+Removing ventilation cannot increase capped kWh,True
+Reduced and main estimates use identical cohort,True
+Reduced energy does not exceed main estimate,True
+Combined and matched feeder cohort identical,True
+Combined allocation does not exceed available deviation,True
+PV uses only remaining import,True
+Combined cap equals joint counterfactual,True
+Combined never reduces feeder allocation,True
+all_electrical_reduced: shared eligible intervals,True
+all_electrical_reduced: cap matches the combined energy,True
+without_ventilation: shared eligible intervals,True
+without_ventilation: cap matches the combined energy,True
+all_feeders_pv_matched: shared eligible intervals,True
+all_feeders_pv_matched: cap matches the combined energy,True
+Event allocations reconcile,True

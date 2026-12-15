@@ -1,0 +1,194 @@
+{
+  "features": {
+    "office_kw": [
+      "hour_sin",
+      "hour_cos",
+      "weekday",
+      "workday",
+      "holiday",
+      "year_sin",
+      "year_cos",
+      "lag_7d",
+      "weekly_median",
+      "daily_safe",
+      "latest_completed",
+      "mean_preissue_24h"
+    ],
+    "ventilation_kw": [
+      "lag_7d",
+      "lag_14d",
+      "lag_21d",
+      "lag_28d"
+    ],
+    "lobby_kw": [
+      "hour_sin",
+      "hour_cos",
+      "weekday",
+      "year_sin",
+      "year_cos",
+      "is_weekend",
+      "workhour",
+      "shutdown_proxy",
+      "daily_safe",
+      "lag_2d",
+      "lag_3d",
+      "lag_7d",
+      "lag_14d",
+      "lag_21d",
+      "lag_28d",
+      "seasonal_mean",
+      "weekly_count",
+      "weekly_median",
+      "daily_profile",
+      "daily_profile_count",
+      "latest_completed",
+      "hours_since_measurement",
+      "mean_preissue_2h",
+      "mean_preissue_24h",
+      "mean_preissue_168h",
+      "holiday",
+      "workday",
+      "before_holiday",
+      "after_holiday",
+      "local_hour",
+      "elapsed_hours",
+      "mean_24h",
+      "std_24h",
+      "coverage_24h",
+      "mean_72h",
+      "std_72h",
+      "coverage_72h",
+      "mean_168h",
+      "std_168h",
+      "coverage_168h",
+      "mean_672h",
+      "std_672h",
+      "coverage_672h",
+      "shift_24h_vs_168h",
+      "shift_weekly"
+    ],
+    "pv_kw": [
+      "irradiance_wm2"
+    ]
+  },
+  "groups": {
+    "office_kw": {
+      "calendar": [
+        "hour_sin",
+        "hour_cos",
+        "weekday",
+        "year_sin",
+        "year_cos",
+        "is_weekend",
+        "workhour",
+        "shutdown_proxy"
+      ],
+      "schedule": [
+        "holiday",
+        "workday",
+        "before_holiday",
+        "after_holiday",
+        "local_hour",
+        "elapsed_hours"
+      ],
+      "lags": [
+        "daily_safe",
+        "lag_2d",
+        "lag_3d",
+        "lag_7d",
+        "lag_14d",
+        "lag_21d",
+        "lag_28d"
+      ],
+      "profiles": [
+        "seasonal_mean",
+        "weekly_count",
+        "weekly_median",
+        "daily_profile",
+        "daily_profile_count"
+      ],
+      "rolling": [
+        "latest_completed",
+        "hours_since_measurement",
+        "mean_preissue_2h",
+        "mean_preissue_24h",
+        "mean_preissue_168h"
+      ],
+      "regime": [
+        "mean_24h",
+        "std_24h",
+        "coverage_24h",
+        "mean_72h",
+        "std_72h",
+        "coverage_72h",
+        "mean_168h",
+        "std_168h",
+        "coverage_168h",
+        "mean_672h",
+        "std_672h",
+        "coverage_672h",
+        "shift_24h_vs_168h",
+        "shift_weekly"
+      ]
+    },
+    "lobby_kw": {
+      "calendar": [
+        "hour_sin",
+        "hour_cos",
+        "weekday",
+        "year_sin",
+        "year_cos",
+        "is_weekend",
+        "workhour",
+        "shutdown_proxy"
+      ],
+      "schedule": [
+        "holiday",
+        "workday",
+        "before_holiday",
+        "after_holiday",
+        "local_hour",
+        "elapsed_hours"
+      ],
+      "lags": [
+        "daily_safe",
+        "lag_2d",
+        "lag_3d",
+        "lag_7d",
+        "lag_14d",
+        "lag_21d",
+        "lag_28d"
+      ],
+      "profiles": [
+        "seasonal_mean",
+        "weekly_count",
+        "weekly_median",
+        "daily_profile",
+        "daily_profile_count"
+      ],
+      "rolling": [
+        "latest_completed",
+        "hours_since_measurement",
+        "mean_preissue_2h",
+        "mean_preissue_24h",
+        "mean_preissue_168h"
+      ],
+      "regime": [
+        "mean_24h",
+        "std_24h",
+        "coverage_24h",
+        "mean_72h",
+        "std_72h",
+        "coverage_72h",
+        "mean_168h",
+        "std_168h",
+        "coverage_168h",
+        "mean_672h",
+        "std_672h",
+        "coverage_672h",
+        "shift_24h_vs_168h",
+        "shift_weekly"
+      ]
+    }
+  }
+}

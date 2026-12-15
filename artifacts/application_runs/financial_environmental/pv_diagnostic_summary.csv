@@ -1,0 +1,2 @@
+scenario,target,potential_kwh,allocated_kwh,cost_eur,carbon_kg,during_export_kwh,direct_kgco2,monitoring_coverage,accounting_coverage,invalid_weather_quarters
+all_electrical_point,pv_kw,1019.732783556177,678.713230744795,70.93574184086837,249.43141253601365,312.35386296600336,249.43141253601365,0.4115296803652968,0.963156392694064,225

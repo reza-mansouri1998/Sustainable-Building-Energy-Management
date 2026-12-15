@@ -1,0 +1,26 @@
+{
+  "year": 2023,
+  "scenario": "all_electrical_point",
+  "assets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "evaluated_intervals": 9781,
+  "accuracy": 0.9115632348430631,
+  "precision": 0.8948626045400239,
+  "recall": 0.7889747191011236,
+  "f1": 0.8385892890464639,
+  "potential_grid_import_reduction_kwh": 4985.643217102731,
+  "wholesale_cost_eur": 598.2540131391393,
+  "grid_associated_co2_kg": 1985.6183407951091,
+  "coverage": 0.835074200913242,
+  "eligible_quarters": 29261,
+  "eligible_grid_import_kwh": 902629.6079687817,
+  "share_of_eligible_import": 0.005523465187810639,
+  "price_energy_coverage": 1.0,
+  "carbon_energy_coverage": 1.0,
+  "incremental_pv_kwh": 678.7132307447955,
+  "note": "2023 retrospective; synthetic anomaly labels, not confirmed faults. Impact is conditional, not verified savings."
+}
