@@ -1,0 +1,40 @@
+# Reference palette: peach, ice blue, mist blue, steel blue and navy.
+# Neutral tints are used for backgrounds and accessible text contrast.
+[theme]
+# Information and warning panels use the same palette.
+blueColor = "#496995"
+blueBackgroundColor = "#E8EFF8"
+blueTextColor = "#1E3156"
+orangeColor = "#B66B64"
+orangeBackgroundColor = "#FDD6CD"
+orangeTextColor = "#1E3156"
+yellowColor = "#B66B64"
+yellowBackgroundColor = "#FDD6CD"
+yellowTextColor = "#1E3156"
+chartCategoricalColors = ["#496995", "#B0CBE6", "#FDD6CD", "#1E3156", "#A5B5D2"]
+
+[theme.light]
+primaryColor = "#496995"
+backgroundColor = "#FAFBFD"
+secondaryBackgroundColor = "#E8EFF8"
+textColor = "#1E3156"
+linkColor = "#496995"
+borderColor = "#A5B5D2"
+dataframeHeaderBackgroundColor = "#E8EFF8"
+
+[theme.light.sidebar]
+backgroundColor = "#E8EFF8"
+secondaryBackgroundColor = "#FAFBFD"
+
+[theme.dark]
+primaryColor = "#B0CBE6"
+backgroundColor = "#101B30"
+secondaryBackgroundColor = "#1E3156"
+textColor = "#E8EFF8"
+linkColor = "#B0CBE6"
+borderColor = "#496995"
+dataframeHeaderBackgroundColor = "#1E3156"
+
+[theme.dark.sidebar]
+backgroundColor = "#1E3156"
+secondaryBackgroundColor = "#101B30"
