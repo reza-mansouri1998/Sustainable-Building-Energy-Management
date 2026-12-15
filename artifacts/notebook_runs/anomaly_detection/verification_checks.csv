@@ -1,0 +1,20 @@
+check,passed
+Full 2023 calendar,True
+Unique target/timestamp,True
+Frozen detector configuration,True
+Alerts require active monitoring,True
+Unscored energy is missing,True
+Ineligible accounting energy is missing,True
+Nonnegative point energy,True
+Boundary energy within point energy,True
+Contiguous event duration,True
+No event confirmation before first interval availability,True
+PV flags require valid weather and independent daylight,True
+Invalid PV weather has no accounting energy,True
+Invalid PV weather is never scored,True
+Valid PV night has zero expected generation,True
+Event energy reconciles,True
+office_kw: future actual cannot change earlier decisions,True
+ventilation_kw: future actual cannot change earlier decisions,True
+lobby_kw: future actual cannot change earlier decisions,True
+pv_kw: future actual cannot change earlier decisions,True

@@ -1,0 +1,10 @@
+Column,Meaning and unit,Role
+office_kw,Office (kW electrical),Electrical target
+ventilation_kw,Ventilation (kW electrical),Electrical target
+lobby_kw,Lobby (kW electrical),Electrical target
+pv_kw,PV (kW electrical),Electrical target
+temperature_c,Temperature (°C),Context only
+irradiance_wm2,Irradiance (W/m²),Context only
+net_kw,Site net electricity (kW),Context only
+site_pv_kw,Site PV (kW),Context only
+chp_kw,CHP (kW),Context only

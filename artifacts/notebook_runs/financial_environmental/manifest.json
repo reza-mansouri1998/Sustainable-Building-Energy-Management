@@ -1,0 +1,65 @@
+{
+  "stage": "financial_environmental",
+  "status": "complete",
+  "targets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "created_utc": "2026-12-14T09:47:50.318977+00:00",
+  "timezone": "UTC",
+  "local_timezone": "Europe/Berlin",
+  "frequency": "15min",
+  "evaluation_note": "2023 retrospective; previously examined",
+  "upstream_manifest_sha256": {
+    "eda": "d2d14157da08b3743879a788296a90fa94b23fdf34b0545f3e8dd98801b3ccbb",
+    "ml_forecasting": "342b6279d0f083db4fb1f70272692f14fc84f0bb7082019f1d051e249d64e21b",
+    "anomaly_detection": "69f165a597ddbcb223d7740c181bcf41e99af2a7b8c1bcaa4981d471c81e3a41"
+  },
+  "artifacts": {
+    "electrical_allocations.parquet": "556b88c2251faee277b2ef1505b0d2f6becfdcbf707d07094fc94fb9cb5d5af0",
+    "electrical_accounting_ledger.parquet": "95b7094bcdf1904e2d13057ea4b2c1782c0fd48744d2c4dea2fe1e330da711e2",
+    "site_intervals.parquet": "1a4fce42b81a0fb7c0301580d9e0ad6cf2687d979ce8ef7f0456664804709824",
+    "asset_intervals.parquet": "a3f2bb89829997a83564c2aae37423a0988d6fd4b70fc1572975b4218cf3ec0d",
+    "event_impact.parquet": "94dfa946d436d13c1d64dadb8516dfa00b9f851dedb0de578d4d9d3fc8e8f1aa",
+    "site_summary.csv": "678de9c30437aa8a5fb10e0c07805c2444f8bfcac4a4937391cbf9e4fe4c83ce",
+    "site_monthly.csv": "7b014f43f265c7d7b8137ee85878812eb82ee6dfeb800cfb002e35bf71fbe153",
+    "asset_summary.csv": "f98b80ca9c46cc6c6a33e6d7ba74c67b8edec72bbd53b881687855090a25d749",
+    "electrical_summary.csv": "f98b80ca9c46cc6c6a33e6d7ba74c67b8edec72bbd53b881687855090a25d749",
+    "asset_monthly.csv": "46b75d23fe1430f459abe77b7ee89b2705f5b01e474d67e75062f37f11c2381c",
+    "factor_coverage.csv": "cdc8aa08bb3845991d267730fe291243252ea07c2e0d6567c9ffbcc721444b5f",
+    "accounting_coverage.csv": "6232cda72ce7f776ec30729fe3eb3799b0b4af7f6c2d5ebca2cdcb94cb774210",
+    "pv_diagnostic_summary.csv": "0f2dbe0e2a260f7ce0d1417e497dd17b0f5b7c413721085920bbecf78f9dcd9e",
+    "ventilation_sensitivity.csv": "e1b88a8c97409f80c11d7972dde0d01dd5f351929caa140feb8175723deef3ea",
+    "accounting_reconciliation.csv": "58532450ab726c7d8282992f3b19337109c0422ac84f596b056fa35a5489c1ba",
+    "review_reliability.csv": "89f9513afb24809099bd0aeb1e49260ac2c5c7af2d6913b595eb7507f0661057",
+    "asset_energy_summary.csv": "b1aae32e764c5291b709e18b844810ed043296287b348d92a508d9c809a2eeed",
+    "combined_electrical_comparison.csv": "b55d02de26897c861da46899f00489f11f7684320ece063d91297e48c531c0f2"
+  },
+  "eda_manifest_sha256": "d2d14157da08b3743879a788296a90fa94b23fdf34b0545f3e8dd98801b3ccbb",
+  "forecast_manifest_sha256": "342b6279d0f083db4fb1f70272692f14fc84f0bb7082019f1d051e249d64e21b",
+  "anomaly_manifest_sha256": "69f165a597ddbcb223d7740c181bcf41e99af2a7b8c1bcaa4981d471c81e3a41",
+  "primary_scenario": "all_electrical_point",
+  "impact_assets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "calendar_quarters": 35040,
+  "selection_sha256": "8aa3935653ab078f73eb5221caccc35d3a0c3eff7e48698146f4355c7d0a4ab9",
+  "source_sha256": {
+    "data/cache/external/electricity_prices_full.parquet": "c3a62504e5b558a822a1aa97d39111ed774a69d6085c41bd2d816be5ecb3aeee",
+    "data/cache/external/carbon_intensity_full.parquet": "0ce3bc5284b8f7cfcb77a9fdb8af0a25ff3343bcac51ef2871a7822814c4558a"
+  },
+  "combined_scenario": "all_electrical_point",
+  "combined_matched_feeder_scenario": "all_feeders_pv_matched",
+  "combined_status": "main estimate; all four systems",
+  "combined_allocation": "Feeder-first proportional allocation, PV capped at remaining import",
+  "scope": "Honda office building electrical systems only",
+  "future_scope": "Office cooling and central heating (thermal phase)",
+  "pv_status": "included in main estimate",
+  "energy_definition": "Positive site-import reduction under a conditional counterfactual",
+  "carbon_definition": "Average grid-associated CO2; not marginal avoided emissions"
+}

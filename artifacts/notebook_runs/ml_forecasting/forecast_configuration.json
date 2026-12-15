@@ -1,0 +1,153 @@
+{
+  "choices": {
+    "office_kw": "Reduced CatBoost",
+    "ventilation_kw": "Four-week local-slot median",
+    "lobby_kw": "Extra Trees \u00b7 all \u00b7 fixed",
+    "pv_kw": "Irradiance-only linear regression"
+  },
+  "feature_order": {
+    "office_kw": [
+      "hour_sin",
+      "hour_cos",
+      "weekday",
+      "workday",
+      "holiday",
+      "year_sin",
+      "year_cos",
+      "lag_7d",
+      "weekly_median",
+      "daily_safe",
+      "latest_completed",
+      "mean_preissue_24h"
+    ],
+    "ventilation_kw": [
+      "lag_7d",
+      "lag_14d",
+      "lag_21d",
+      "lag_28d"
+    ],
+    "lobby_kw": [
+      "hour_sin",
+      "hour_cos",
+      "weekday",
+      "year_sin",
+      "year_cos",
+      "is_weekend",
+      "workhour",
+      "shutdown_proxy",
+      "daily_safe",
+      "lag_2d",
+      "lag_3d",
+      "lag_7d",
+      "lag_14d",
+      "lag_21d",
+      "lag_28d",
+      "seasonal_mean",
+      "weekly_count",
+      "weekly_median",
+      "daily_profile",
+      "daily_profile_count",
+      "latest_completed",
+      "hours_since_measurement",
+      "mean_preissue_2h",
+      "mean_preissue_24h",
+      "mean_preissue_168h",
+      "holiday",
+      "workday",
+      "before_holiday",
+      "after_holiday",
+      "local_hour",
+      "elapsed_hours",
+      "mean_24h",
+      "std_24h",
+      "coverage_24h",
+      "mean_72h",
+      "std_72h",
+      "coverage_72h",
+      "mean_168h",
+      "std_168h",
+      "coverage_168h",
+      "mean_672h",
+      "std_672h",
+      "coverage_672h",
+      "shift_24h_vs_168h",
+      "shift_weekly"
+    ],
+    "pv_kw": [
+      "irradiance_wm2"
+    ]
+  },
+  "model_params": {
+    "office_kw": {
+      "iterations": 285,
+      "learning_rate": 0.07,
+      "depth": 7,
+      "l2_leaf_reg": 6
+    },
+    "lobby_kw": {
+      "n_estimators": 48,
+      "max_depth": 20,
+      "min_samples_leaf": 3,
+      "max_features": 0.9
+    },
+    "ventilation_kw": {
+      "minimum_valid_lags": 2
+    },
+    "pv_kw": {
+      "positive": true
+    }
+  },
+  "updates": {
+    "office_kw": "monthly",
+    "ventilation_kw": "rolling history",
+    "lobby_kw": "fixed per fold / 2023",
+    "pv_kw": "fixed from July 2022"
+  },
+  "selection_sha256": "9d84adb6f1c823b9547103e68846506f15a37111a946dd7bcb11abd40aad00fa",
+  "folds": [
+    [
+      "Winter",
+      "2022-01-01",
+      "2022-04-01"
+    ],
+    [
+      "Spring",
+      "2022-04-01",
+      "2022-07-01"
+    ],
+    [
+      "Summer",
+      "2022-07-01",
+      "2022-10-01"
+    ],
+    [
+      "Autumn",
+      "2022-10-01",
+      "2023-01-01"
+    ]
+  ],
+  "seed": 42,
+  "weather_delay_hours": 1,
+  "interval_completion_assumed": true,
+  "pv_valid_start": "2021-02-11",
+  "pv_monitoring_min_irradiance": 30,
+  "pv_weather_screen": {
+    "site_coordinates_approx": [
+      50.1,
+      8.8
+    ],
+    "night_conflict_wm2": 30,
+    "flatline_quarters": 8,
+    "flatline_tolerance_wm2": 1,
+    "causal": true
+  },
+  "selection": "Fixed impact-oriented reference specifications; predictive search reported separately",
+  "versions": {
+    "pandas": "2.3.1",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "22.0.0",
+    "catboost": "1.2.10",
+    "plotly": "6.7.0"
+  }
+}

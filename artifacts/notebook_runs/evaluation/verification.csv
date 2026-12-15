@@ -1,0 +1,5 @@
+check,passed
+"Upstream manifests, configurations and loaded hashes",True
+"Reference metrics, classification counts, development selection and anomaly handoff",True
+"Site, asset, event and monthly accounting reconciliation",True
+Shared sensitivity cohorts and incremental PV,True

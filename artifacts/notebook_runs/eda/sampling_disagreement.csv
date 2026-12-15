@@ -1,0 +1,9 @@
+target,sparse_raw,Pairs,Disagreement (%)
+office_kw,False,172406,2.1936591533937335
+office_kw,True,79,87.34177215189874
+ventilation_kw,False,172406,0.26913216477384777
+ventilation_kw,True,79,20.253164556962027
+lobby_kw,False,172406,0.8520585130447896
+lobby_kw,True,79,29.11392405063291
+pv_kw,False,87391,11.53322424505956
+pv_kw,True,175,42.285714285714285

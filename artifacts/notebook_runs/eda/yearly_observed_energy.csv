@@ -1,0 +1,21 @@
+Year,Asset,Target,Unit,Observed energy (kWh),Coverage (%)
+2018,Office,office_kw,kWh electrical,170730.4911152976,99.96575342465754
+2018,Ventilation,ventilation_kw,kWh electrical,64941.92057660623,99.96575342465754
+2018,Lobby,lobby_kw,kWh electrical,36337.30252218773,99.96575342465754
+2018,PV,pv_kw,kWh electrical,,0.0
+2019,Office,office_kw,kWh electrical,160782.32110389287,95.39954337899543
+2019,Ventilation,ventilation_kw,kWh electrical,64441.47979326008,99.14954337899543
+2019,Lobby,lobby_kw,kWh electrical,38637.62406438095,98.10787671232876
+2019,PV,pv_kw,kWh electrical,,0.0
+2020,Office,office_kw,kWh electrical,123631.31028442856,93.7955373406193
+2020,Ventilation,ventilation_kw,kWh electrical,64753.73713114835,99.50193533697632
+2020,Lobby,lobby_kw,kWh electrical,39543.93414185074,97.66905737704919
+2020,PV,pv_kw,kWh electrical,196.31359775554833,0.10245901639344263
+2021,Office,office_kw,kWh electrical,109224.43665295513,91.80650684931507
+2021,Ventilation,ventilation_kw,kWh electrical,60666.11761956319,91.80650684931507
+2021,Lobby,lobby_kw,kWh electrical,38234.14999138736,91.80365296803653
+2021,PV,pv_kw,kWh electrical,258017.78871588592,86.3755707762557
+2022,Office,office_kw,kWh electrical,135339.38938186906,99.97431506849314
+2022,Ventilation,ventilation_kw,kWh electrical,68343.38611974359,99.97146118721462
+2022,Lobby,lobby_kw,kWh electrical,53030.71085769049,99.97146118721462
+2022,PV,pv_kw,kWh electrical,283232.33761361416,98.94406392694064

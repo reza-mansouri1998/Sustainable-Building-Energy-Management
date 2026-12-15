@@ -1,0 +1,5 @@
+target,selected,features,update,selection
+office_kw,Reduced CatBoost,12,monthly,Fixed development specification
+ventilation_kw,Four-week local-slot median,4,rolling history,Fixed development specification
+lobby_kw,Extra Trees · all · fixed,45,fixed per fold / 2023,Fixed development specification
+pv_kw,Irradiance-only linear regression,1,fixed from July 2022,Fixed development specification

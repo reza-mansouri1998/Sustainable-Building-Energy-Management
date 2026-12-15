@@ -1,0 +1,35 @@
+{
+  "stage": "evaluation",
+  "status": "complete",
+  "created_utc": "2026-12-14T10:22:52.329610+00:00",
+  "targets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "timezone": "UTC",
+  "local_timezone": "Europe/Berlin",
+  "frequency": "15min",
+  "primary_scenario": "all_electrical_point",
+  "evaluation_note": "2023 retrospective, not independent prospective test",
+  "scope": "Honda office building electrical systems only",
+  "future_scope": "Office cooling and central heating",
+  "upstream_manifest_sha256": {
+    "eda": "d2d14157da08b3743879a788296a90fa94b23fdf34b0545f3e8dd98801b3ccbb",
+    "ml_forecasting": "342b6279d0f083db4fb1f70272692f14fc84f0bb7082019f1d051e249d64e21b",
+    "anomaly_detection": "69f165a597ddbcb223d7740c181bcf41e99af2a7b8c1bcaa4981d471c81e3a41",
+    "financial_environmental": "c3c5fd8060f796d7c77ea5600ab2f3cb97683d0de41e0a57e59c81858ab15e4e"
+  },
+  "artifacts": {
+    "asset_scorecard.csv": "729eb3c8a60c53367b9171927487425151512d72b440c0daa53b84d91a436a22",
+    "pipeline_coverage.csv": "599cf3f00357202d353e27e3e5b341d2b91b441b8575a6bfc6ca7ed555525cf1",
+    "forecast_evaluation.csv": "c358f6aa6ff9de0295c131e4816dae3555a4b60b9de4c487e8b21113b3c76b62",
+    "anomaly_evaluation.csv": "5dea14bb05963b2fb17f7d89607d600f6203597f36a0b16697f0c2ed1857a2ef",
+    "electrical_scenarios.csv": "acda831bdae8a2dc163ab9e5bd7cb646d1252c65eb821d7710871ac889c2843d",
+    "review_priorities.csv": "03b8b7a831228ef0e71458e20d7c8af7ce50e4b66a2f39bab3ed0251f3ada133",
+    "monthly_electrical_exposure.csv": "f05480702e0686df53cfaabb1c86fc0c96a9dfbf92f674a6c4547d78e0b7f406",
+    "verification.csv": "4719e2287cb73ef69cd886144aa0b1c4cb5b83b523b86a192eceda3a6eaad960",
+    "evaluation_summary.md": "588159d216682c65bc2b8276c4f4d865d8cf4383e9149b34d6586db023fefc90"
+  }
+}

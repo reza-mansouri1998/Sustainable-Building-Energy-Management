@@ -1,0 +1,44 @@
+{
+  "stage": "ml_forecasting",
+  "status": "complete",
+  "created_utc": "2026-12-13T19:04:27.086281+00:00",
+  "eda_manifest_sha256": "d2d14157da08b3743879a788296a90fa94b23fdf34b0545f3e8dd98801b3ccbb",
+  "targets": [
+    "office_kw",
+    "ventilation_kw",
+    "lobby_kw",
+    "pv_kw"
+  ],
+  "timezone": "UTC",
+  "local_timezone": "Europe/Berlin",
+  "frequency": "15min",
+  "issue_time": "previous local day 18:00 for office/lobby; other references have separate availability clocks",
+  "residual": "positive excess: observed - expected for feeders; expected - observed for PV",
+  "detector_periods": {
+    "train": "2022-04-01 to 2022-07-01 exclusive",
+    "calibration": "2022-07-01 to 2022-10-01 exclusive",
+    "validation": "2022-10-01 to 2023-01-01 exclusive"
+  },
+  "detector_predictions": "chronological out-of-fold / causal historical or weather references",
+  "selection_sha256": "9d84adb6f1c823b9547103e68846506f15a37111a946dd7bcb11abd40aad00fa",
+  "test_period": "2023 retrospective replay, not independent test",
+  "artifacts": {
+    "anomaly_input.parquet": "6d1eeb890e6579d8ce6cfdba7db26220f4358b7c1dc297e51144c06a90d0049c",
+    "baseline_comparison.csv": "1080792e933d570cd367e5de17c3c77f8abe9896b3416110ce37daee28a89a36",
+    "comparison_forecasts.parquet": "2437d21c7e8928544bff0d829aa210a9b9878fb69428155aeb0534da8d3f197d",
+    "cross_validation_results.csv": "3e1955759628bed34cf95a49d46ad457bc1a18163a83ee8a19f022a3c44f8eb0",
+    "daily_energy_metrics.csv": "9fc47512eaea32be472b6d891e8de0541878236c4b7d4a18356c87405ef32a9d",
+    "feature_summary.csv": "f0555e071f71b0035a671e18d99b35a304e1db81b099f9e43f61e4666da33c39",
+    "forecast_configuration.json": "8d805e329c89eeac13e796775c5be08a4aea63620d290515614c9215526d4db4",
+    "forecast_metrics.csv": "09d0b49291801fc6d1208a65334ab7d9487c929ba37e53de719b5cf4129b3eba",
+    "forecast_models.joblib": "9c0b7b952d601b1836049b023aba82f2429ff720c2e8e1599f126b508a197cce",
+    "forecast_provenance.csv": "5305af8898bd15f49d745b6d57db7cb08d8531bc7c94222e66bb75af85c4222b",
+    "model_comparison.csv": "09d0b49291801fc6d1208a65334ab7d9487c929ba37e53de719b5cf4129b3eba",
+    "monthly_metrics.csv": "16150b6c969d75413150c200e345b970f079ecf83c277efe6f6f6a9b39641585",
+    "regime_metrics.csv": "92aa6212f77285ee15335c9061bc769adf9a7b6fd21bc746c49d720dd5140607",
+    "selected_forecasts.parquet": "80f9136b4a080a9c28df09b537858eb4790d00ca7001ef01608d70d21b1e1ac9",
+    "tomorrow_forecasts.parquet": "deb1114db10f4a8281e627e930592edf7131cd2448e67f3c9046bd63d68b3f27",
+    "training_coverage.csv": "6a827d19697360d4e3a0ced0c6a769bf1feef8858486a417883ff8ebc4cca4a8",
+    "validation_selection.csv": "4445453be10a02b1110bfa6bb7171835369db0294b275b005b090ff2cc781711"
+  }
+}

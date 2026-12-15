@@ -1,0 +1,5 @@
+target,model,feature_count,features,update
+office_kw,Reduced CatBoost,12,hour_sin; hour_cos; weekday; workday; holiday; year_sin; year_cos; lag_7d; weekly_median; daily_safe; latest_completed; mean_preissue_24h,monthly
+ventilation_kw,Four-week local-slot median,4,lag_7d; lag_14d; lag_21d; lag_28d,rolling history
+lobby_kw,Extra Trees · all · fixed,45,hour_sin; hour_cos; weekday; year_sin; year_cos; is_weekend; workhour; shutdown_proxy; daily_safe; lag_2d; lag_3d; lag_7d; lag_14d; lag_21d; lag_28d; seasonal_mean; weekly_count; weekly_median; daily_profile; daily_profile_count; latest_completed; hours_since_measurement; mean_preissue_2h; mean_preissue_24h; mean_preissue_168h; holiday; workday; before_holiday; after_holiday; local_hour; elapsed_hours; mean_24h; std_24h; coverage_24h; mean_72h; std_72h; coverage_72h; mean_168h; std_168h; coverage_168h; mean_672h; std_672h; coverage_672h; shift_24h_vs_168h; shift_weekly,fixed per fold / 2023
+pv_kw,Irradiance-only linear regression,1,irradiance_wm2,fixed from July 2022
