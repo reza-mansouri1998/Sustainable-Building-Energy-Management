@@ -1,4 +1,4 @@
-# Sustainable Building Energy Management..
+# Sustainable Building Energy Management
 
 A data-driven approach to electricity forecasting, anomaly detection and sustainable energy management.
 
