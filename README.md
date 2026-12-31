@@ -174,6 +174,309 @@ After the research, I built a Python pipeline to repeat the analysis without hav
 
 Main tools: Python, SQL, Supabase, Jupyter, Pandas, Polars, NumPy, Scikit-learn, CatBoost, Plotly, Streamlit, Pytest and GitHub Actions.
 
+## Project structure
+
+Here is how the repository is organised. Each comment explains what the file or folder is used for. The saved result files are listed separately to keep the main tree easy to read.
+
+```text
+.
+├── .github/                                                     # GitHub automation
+│   └── workflows/                                               # Automated workflows
+│       └── ci.yml                                               # Runs the automated tests
+├── .streamlit/                                                  # Streamlit settings
+│   └── config.toml                                              # Dashboard theme and settings
+├── artifacts/                                                   # Saved analysis results
+│   ├── application_runs/                                        # Results from the Python pipeline
+│   │   ├── anomaly_detection/                                   # Unusual readings and events
+│   │   ├── evaluation/                                          # Application evaluation results
+│   │   ├── financial_environmental/                             # Energy, cost and CO₂ calculations
+│   │   ├── forecasting/                                         # Forecasts from the application
+│   │   └── processing/                                          # Prepared data and quality checks
+│   └── notebook_runs/                                           # Results from the research notebooks
+│       ├── anomaly_detection/                                   # Unusual readings and events
+│       ├── eda/                                                 # Data exploration results
+│       ├── evaluation/                                          # Research evaluation results
+│       ├── financial_environmental/                             # Energy, cost and CO₂ calculations
+│       └── ml_forecasting/                                      # Forecasts from the research notebooks
+├── docs/                                                        # Project documentation
+│   └── images/                                                  # Dashboard screenshots
+│       ├── dashboard-anomalies.webp                             # Anomaly detection screenshot
+│       ├── dashboard-evaluation.webp                            # Model evaluation screenshot
+│       ├── dashboard-forecasting.webp                           # Forecasting screenshot
+│       └── dashboard-overview.webp                              # Dashboard overview screenshot
+├── notebooks/                                                   # Research and model development
+│   ├── 01_EDA.ipynb                                             # Explore the building data
+│   ├── 02_day_ahead_forecasting.ipynb                           # Compare forecasting methods
+│   ├── 03_Anomaly_Detection.ipynb                               # Test anomaly detectors
+│   ├── 04_Financial_Environmental_Impact.ipynb                  # Estimate energy, cost and CO₂ impact
+│   └── 05_End_to_End_Evaluation.ipynb                           # Evaluate the full study
+├── src/                                                         # Python source code
+│   └── sustainable_building_energy_management/                  # Main Python package
+│       ├── evaluation/                                          # Model scores and impact calculations
+│       │   ├── __init__.py                                      # Package imports
+│       │   ├── financial_enviromental_impact_evaluation.py      # Calculate energy, cost and CO₂ impact
+│       │   └── model_evaluation.py                              # Calculate model scores and check results
+│       ├── ingestion/                                           # Retrieve and cache source data
+│       │   ├── __init__.py                                      # Package imports
+│       │   ├── building_energy_ingestion.py                     # Download Honda building measurements
+│       │   ├── cloud_connection.py                              # Connect to Supabase
+│       │   └── energy_market_ingestion.py                       # Retrieve electricity prices and carbon intensity
+│       ├── pipeline/                                            # Run the complete application workflow
+│       │   ├── __init__.py                                      # Package imports
+│       │   └── end_to_end_pipeline.py                           # Run the full pipeline or individual stages
+│       ├── processing/                                          # Prepared data and quality checks
+│       │   ├── __init__.py                                      # Package imports
+│       │   ├── data_preprocessing.py                            # Clean and prepare readings
+│       │   ├── data_validation.py                               # Check data quality
+│       │   └── feature_engineering.py                           # Prepare model input variables
+│       ├── training/                                            # Forecasting and anomaly detection methods
+│       │   ├── __init__.py                                      # Package imports
+│       │   ├── anomaly_detection.py                             # Identify unusual readings
+│       │   └── forecasting.py                                   # Estimate expected electricity readings
+│       └── utils/                                               # Shared helper functions
+│           ├── __init__.py                                      # Package imports
+│           ├── exceptions.py                                    # Custom error types
+│           └── logger.py                                        # Record pipeline activity
+├── tests/                                                       # Automated checks
+│   ├── conftest.py                                              # Shared test fixtures and settings
+│   ├── test_app.py                                              # Test the Streamlit dashboard
+│   ├── test_application_pipeline.py                             # Test the application workflow
+│   ├── test_building_energy_ingestion.py                        # Test Honda data retrieval
+│   ├── test_cloud_connection.py                                 # Test the Supabase connection
+│   ├── test_energy_market_ingestion.py                          # Test price and carbon data retrieval
+│   ├── test_evaluation.py                                       # Test evaluation and impact calculations
+│   ├── test_pipeline.py                                         # Test pipeline stages and consistency
+│   ├── test_processing.py                                       # Test cleaning and data quality checks
+│   └── test_training.py                                         # Test forecasting and anomaly detection
+├── .env.example                                                 # Example environment settings
+├── .gitattributes                                               # Git file handling settings
+├── .gitignore                                                   # Files Git should not track
+├── app.py                                                       # Streamlit dashboard
+├── README.md                                                    # Project explanation
+├── requirements.txt                                             # Python dependencies
+└── setup.py                                                     # Python package installation settings
+```
+
+<details>
+<summary>All saved result files inside artifacts/</summary>
+
+```text
+artifacts/  # Saved analysis results
+├── application_runs/                                            # Results from the Python pipeline
+│   ├── anomaly_detection/                                       # Unusual readings and events
+│   │   ├── anomaly_configuration.json                           # Anomaly detector settings
+│   │   ├── anomaly_events.parquet                               # Grouped unusual energy events
+│   │   ├── anomaly_models.joblib                                # Saved anomaly detector objects
+│   │   ├── anomaly_results.parquet                              # Flagged interval results
+│   │   ├── historical_summary.csv                               # Historical anomaly summary
+│   │   ├── impact_input.parquet                                 # Data used for impact estimates
+│   │   ├── manifest.json                                        # Saved file list and integrity checks
+│   │   └── monthly_alerts.csv                                   # Monthly anomaly alert totals
+│   ├── evaluation/                                              # Application evaluation results
+│   │   ├── anomaly_evaluation.csv                               # Anomaly detection evaluation
+│   │   ├── asset_scorecard.csv                                  # Summary of each system’s performance
+│   │   ├── classification_development.csv                       # Development classification scores
+│   │   ├── classification_episodes.csv                          # Classification results by test episode
+│   │   ├── classification_metrics.csv                           # Detection performance scores
+│   │   ├── classification_overall.csv                           # Combined detection scores
+│   │   ├── classification_scenarios.csv                         # Detection scores by test scenario
+│   │   ├── classification_selected.csv                          # Scores for the selected detectors
+│   │   ├── development_forecast_metrics.csv                     # Forecast scores from model development
+│   │   ├── development_metrics.csv                              # Model development scores
+│   │   ├── electrical_scenarios.csv                             # Results under different impact assumptions
+│   │   ├── energy_episodes.csv                                  # Energy-related evaluation episodes
+│   │   ├── evaluation_summary.json                              # Final evaluation summary
+│   │   ├── forecast_evaluation.csv                              # Evaluation of the forecasts
+│   │   ├── forecast_metrics.csv                                 # Forecast error scores
+│   │   ├── manifest.json                                        # Saved file list and integrity checks
+│   │   ├── monthly_electrical_exposure.csv                      # Monthly electrical impact estimates
+│   │   ├── monthly_forecast_metrics.csv                         # Monthly forecasting scores
+│   │   ├── pipeline_coverage.csv                                # Usable data across pipeline stages
+│   │   ├── regime_metrics.csv                                   # Scores for different operating conditions
+│   │   ├── review_priorities.csv                                # Systems to investigate first
+│   │   ├── scenario_inventory.csv                               # List of evaluation scenarios
+│   │   ├── test_metrics.csv                                     # Performance on the evaluation data
+│   │   └── verification.csv                                     # Final consistency checks
+│   ├── financial_environmental/                                 # Energy, cost and CO₂ calculations
+│   │   ├── accounting_coverage.csv                              # Coverage of impact calculations
+│   │   ├── accounting_reconciliation.csv                        # Checks that impact totals agree
+│   │   ├── asset_energy_summary.csv                             # Energy totals for each system
+│   │   ├── asset_intervals.parquet                              # Impact data by system and interval
+│   │   ├── asset_monthly.csv                                    # Monthly impact by system
+│   │   ├── asset_summary.csv                                    # Impact totals for each system
+│   │   ├── combined_electrical_comparison.csv                   # Comparison of combined electrical estimates
+│   │   ├── electrical_accounting_ledger.parquet                 # Detailed electrical impact calculations
+│   │   ├── electrical_allocations.parquet                       # Allocated grid electricity reductions
+│   │   ├── electrical_summary.csv                               # Combined electrical impact summary
+│   │   ├── event_impact.parquet                                 # Estimated impact of flagged events
+│   │   ├── factor_coverage.csv                                  # Price and carbon factor coverage
+│   │   ├── manifest.json                                        # Saved file list and integrity checks
+│   │   ├── pv_diagnostic_summary.csv                            # Solar generation diagnostic results
+│   │   ├── review_reliability.csv                               # Reliability checks for impact estimates
+│   │   ├── site_intervals.parquet                               # Site impact by time interval
+│   │   ├── site_monthly.csv                                     # Monthly combined site impact
+│   │   ├── site_summary.csv                                     # Combined site impact summary
+│   │   └── ventilation_sensitivity.csv                          # Impact under ventilation assumptions
+│   ├── forecasting/                                             # Forecasts from the application
+│   │   ├── anomaly_input.parquet                                # Forecast data for anomaly detection
+│   │   ├── comparison_forecasts.parquet                         # Forecasts from different methods
+│   │   ├── development_forecasts.parquet                        # Forecasts from development periods
+│   │   ├── forecast_configuration.json                          # Forecast model settings
+│   │   ├── manifest.json                                        # Saved file list and integrity checks
+│   │   ├── selected_forecasts.parquet                           # Forecasts from the selected methods
+│   │   └── training_coverage.csv                                # Data available for model training
+│   └── processing/                                              # Prepared data and quality checks
+│       ├── actual.parquet                                       # Actual power readings
+│       ├── corrected_panel.parquet                              # Corrected measurement data
+│       ├── external_coverage.csv                                # Availability of external data
+│       ├── external_factors.parquet                             # Aligned energy price and carbon data
+│       ├── feature_columns.json                                 # Model input column names
+│       ├── issue_annotations.parquet                            # Recorded measurement issues
+│       ├── lobby_features.parquet                               # Inputs for the lobby model
+│       ├── manifest.json                                        # Saved file list and integrity checks
+│       ├── office_features.parquet                              # Inputs for the office model
+│       ├── pv_features.parquet                                  # Inputs for the solar generation model
+│       ├── quality.parquet                                      # Measurement quality flags
+│       ├── raw_counts.parquet                                   # Counts of original meter readings
+│       ├── raw_panel.parquet                                    # Original aligned measurements
+│       ├── signals.parquet                                      # Prepared building signals
+│       ├── ventilation_features.parquet                         # Inputs for the ventilation model
+│       └── weather.parquet                                      # Prepared weather readings
+└── notebook_runs/                                               # Results from the research notebooks
+    ├── anomaly_detection/                                       # Unusual readings and events
+    │   ├── anomaly_configuration.json                           # Anomaly detector settings
+    │   ├── anomaly_events.parquet                               # Grouped unusual energy events
+    │   ├── anomaly_models.joblib                                # Saved anomaly detector objects
+    │   ├── anomaly_results.parquet                              # Flagged interval results
+    │   ├── classification_metrics.csv                           # Detection performance scores
+    │   ├── classification_overall.csv                           # Combined detection scores
+    │   ├── classification_selected.csv                          # Scores for the selected detectors
+    │   ├── development_episode_results.csv                      # Development test episode results
+    │   ├── development_metrics.csv                              # Model development scores
+    │   ├── historical_summary.csv                               # Historical anomaly summary
+    │   ├── impact_input.parquet                                 # Data used for impact estimates
+    │   ├── manifest.json                                        # Saved file list and integrity checks
+    │   ├── monthly_alerts.csv                                   # Monthly anomaly alert totals
+    │   ├── selected_detectors.csv                               # Detector chosen for each system
+    │   ├── synthetic_episode_inventory.csv                      # List of artificial anomaly episodes
+    │   ├── synthetic_episode_results.csv                        # Results by artificial anomaly episode
+    │   ├── synthetic_interval_results.parquet                   # Results by artificial test interval
+    │   ├── synthetic_scenario_metrics.csv                       # Scores by artificial anomaly scenario
+    │   ├── test_metrics.csv                                     # Performance on the evaluation data
+    │   └── verification_checks.csv                              # Anomaly evaluation checks
+    ├── eda/                                                     # Data exploration results
+    │   ├── aggregate_checks.csv                                 # Checks on aggregated readings
+    │   ├── corrected_panel.parquet                              # Corrected measurement data
+    │   ├── correlation_pair_counts.csv                          # Sample counts for signal comparisons
+    │   ├── correlation_pearson.csv                              # Correlation between measured variables
+    │   ├── counter_checks.csv                                   # Checks on energy counter readings
+    │   ├── descriptive_statistics.csv                           # Basic statistics for the readings
+    │   ├── eda_summary.csv                                      # Main findings from data exploration
+    │   ├── external_coverage.csv                                # Availability of external data
+    │   ├── historical_quality_flags.csv                         # Historical data-quality flags
+    │   ├── historical_sample_counts.csv                         # Counts of historical measurements
+    │   ├── issue_annotations.parquet                            # Recorded measurement issues
+    │   ├── lag_statistics.csv                                   # Statistics for earlier readings
+    │   ├── manifest.json                                        # Saved file list and integrity checks
+    │   ├── monthly_coverage.csv                                 # Usable data by month
+    │   ├── pv_weather_screen.csv                                # Solar and weather data checks
+    │   ├── quality.parquet                                      # Measurement quality flags
+    │   ├── quality_sensitivity.csv                              # Effect of different data-quality rules
+    │   ├── quality_view_statistics.csv                          # Statistics under different quality rules
+    │   ├── raw_panel.parquet                                    # Original aligned measurements
+    │   ├── sampling_disagreement.csv                            # Differences between sampling methods
+    │   ├── variable_dictionary.csv                              # Names and meanings of data variables
+    │   ├── weather_quality.csv                                  # Weather data quality checks
+    │   ├── weather_statistics.csv                               # Weather data statistics
+    │   ├── yearly_coverage.csv                                  # Usable data by year
+    │   ├── yearly_observed_energy.csv                           # Observed energy totals by year
+    │   └── yearly_statistics.csv                                # Yearly measurement statistics
+    ├── evaluation/                                              # Research evaluation results
+    │   ├── anomaly_evaluation.csv                               # Anomaly detection evaluation
+    │   ├── asset_scorecard.csv                                  # Summary of each system’s performance
+    │   ├── electrical_scenarios.csv                             # Results under different impact assumptions
+    │   ├── evaluation_summary.md                                # Written evaluation summary
+    │   ├── forecast_evaluation.csv                              # Evaluation of the forecasts
+    │   ├── manifest.json                                        # Saved file list and integrity checks
+    │   ├── monthly_electrical_exposure.csv                      # Monthly electrical impact estimates
+    │   ├── pipeline_coverage.csv                                # Usable data across pipeline stages
+    │   ├── review_priorities.csv                                # Systems to investigate first
+    │   └── verification.csv                                     # Final consistency checks
+    ├── financial_environmental/                                 # Energy, cost and CO₂ calculations
+    │   ├── accounting_coverage.csv                              # Coverage of impact calculations
+    │   ├── accounting_reconciliation.csv                        # Checks that impact totals agree
+    │   ├── asset_energy_summary.csv                             # Energy totals for each system
+    │   ├── asset_intervals.parquet                              # Impact data by system and interval
+    │   ├── asset_monthly.csv                                    # Monthly impact by system
+    │   ├── asset_summary.csv                                    # Impact totals for each system
+    │   ├── combined_electrical_comparison.csv                   # Comparison of combined electrical estimates
+    │   ├── electrical_accounting_ledger.parquet                 # Detailed electrical impact calculations
+    │   ├── electrical_allocations.parquet                       # Allocated grid electricity reductions
+    │   ├── electrical_summary.csv                               # Combined electrical impact summary
+    │   ├── event_impact.parquet                                 # Estimated impact of flagged events
+    │   ├── factor_coverage.csv                                  # Price and carbon factor coverage
+    │   ├── manifest.json                                        # Saved file list and integrity checks
+    │   ├── pv_diagnostic_summary.csv                            # Solar generation diagnostic results
+    │   ├── review_reliability.csv                               # Reliability checks for impact estimates
+    │   ├── site_intervals.parquet                               # Site impact by time interval
+    │   ├── site_monthly.csv                                     # Monthly combined site impact
+    │   ├── site_summary.csv                                     # Combined site impact summary
+    │   └── ventilation_sensitivity.csv                          # Impact under ventilation assumptions
+    └── ml_forecasting/                                          # Forecasts from the research notebooks
+        ├── anomaly_input.parquet                                # Forecast data for anomaly detection
+        ├── baseline_comparison.csv                              # Comparison with simple reference forecasts
+        ├── comparison_forecasts.parquet                         # Forecasts from different methods
+        ├── cross_validation_results.csv                         # Scores across development periods
+        ├── daily_energy_metrics.csv                             # Daily forecast error in energy totals
+        ├── feature_summary.csv                                  # Summary of forecasting inputs
+        ├── forecast_configuration.json                          # Forecast model settings
+        ├── forecast_metrics.csv                                 # Forecast error scores
+        ├── forecast_provenance.csv                              # Information on forecast origins
+        ├── manifest.json                                        # Saved file list and integrity checks
+        ├── model_comparison.csv                                 # Comparison of forecasting models
+        ├── monthly_metrics.csv                                  # Forecast performance by month
+        ├── regime_metrics.csv                                   # Scores for different operating conditions
+        ├── selected_forecasts.parquet                           # Forecasts from the selected methods
+        ├── tomorrow_forecasts.parquet                           # Next-day forecast results
+        ├── training_coverage.csv                                # Data available for model training
+        └── validation_selection.csv                             # Model selection using validation data
+```
+
+</details>
+
+<details>
+<summary>Local data and helper folders (not required in the public repository)</summary>
+
+The local project also has places for cached datasets, upload scripts and machine-specific settings. Some of these are created when the project runs or is configured, so the exact cache contents can vary.
+
+```text
+.
+├── .vscode/                                         # Local editor settings
+├── data/                                            # Local data files
+│   └── cache/                                       # Downloads saved for later use
+│       ├── external/                                # Price and carbon data
+│       │   ├── carbon_intensity_full.json           # Carbon cache information
+│       │   ├── carbon_intensity_full.parquet        # Cached carbon intensity
+│       │   ├── electricity_prices_full.json        # Price cache information
+│       │   └── electricity_prices_full.parquet     # Cached electricity prices
+│       └── honda/                                   # Honda datasets
+│           ├── measurements/                        # Building and weather readings
+│           ├── metadata/                            # Dataset notes and known issues
+│           ├── validation/                          # Corrected reference readings
+│           └── manifest.json                        # Cache file inventory
+├── scripts/                                         # Local data management scripts
+│   ├── check_cloud_connection.py                    # Check Supabase access
+│   ├── upload_datasets.py                           # Upload building datasets
+│   └── upload_external_datasets.py                  # Upload price and carbon datasets
+├── src/                                             # Local Python source
+│   └── sustainable_building_energy_management/      # Main Python package
+│       └── __init__.py                              # Package imports (local copy)
+├── .env                                             # Local connection settings
+└── logs/                                            # Local pipeline logs
+```
+
+</details>
+
 ## Run the project locally
 
 You can use the [online dashboard](https://sustainable-building-energy-management.streamlit.app/) without installing anything. If you want to run the code, use Python 3.12 and open a terminal in the project folder.
