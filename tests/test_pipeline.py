@@ -17,7 +17,10 @@ from sustainable_building_energy_management.utils.logger import setup_logging
 
 
 @pytest.fixture(autouse=True)
-def isolate_logs(tmp_path, monkeypatch):
+def isolate_pipeline(tmp_path, monkeypatch):
+    # Ingestion checks may invalidate application manifests. Never let a test
+    # read, remove or overwrite the real checkout's saved dashboard results.
+    monkeypatch.setattr(pipeline, "ROOT", tmp_path)
     monkeypatch.setattr(
         pipeline,
         "setup_logging",
@@ -48,15 +51,49 @@ def isolate_logs(tmp_path, monkeypatch):
         ("all", 34, 8),
     ],
 )
-def test_pipeline_stages(stage, files, records, cloud, fake_cloud, tmp_path):
+def test_pipeline_stages(stage, files, records, cloud, fake_cloud, tmp_path, monkeypatch):
+    from sustainable_building_energy_management import evaluation, processing, training
+
+    # The fake cloud contains only tiny ingestion fixtures, not a trainable
+    # multi-year dataset. Test real ingestion and cache metrics for `all`, but
+    # stub the downstream analytical boundary. Those stages have their own
+    # synthetic-data tests and independent orchestration tests.
+    downstream = []
+    prepared, trained = object(), object()
+
+    def process(root, *, require_external):
+        assert root == tmp_path and require_external
+        downstream.append("processing")
+        return prepared
+
+    def train(root, data):
+        assert root == tmp_path and data is prepared
+        downstream.append("training")
+        return trained
+
+    def evaluate(root, data, models):
+        assert root == tmp_path and data is prepared and models is trained
+        downstream.append("evaluation")
+
+    monkeypatch.setattr(processing, "run_processing", process)
+    monkeypatch.setattr(training, "run_training", train)
+    monkeypatch.setattr(evaluation, "run_evaluation", evaluate)
+    expected = (["building-energy", "energy-market"] if stage in {"ingestion", "all"}
+                else [stage])
+    if stage == "all":
+        expected += ["processing", "training", "evaluation"]
+
     result = pipeline.run_pipeline(selected_stage=stage, connection=cloud)
     assert result["status"] == "success"
+    assert list(result["stages"]) == expected
     assert result["files_retrieved"] == files
     assert result["records_retrieved"] == records
     assert result["downloaded_bytes"] > 0
     assert result["elapsed_seconds"] > 0 and result["rss_end_mib"] > 0
     assert all(not request.url.path.startswith("/auth/") for request in fake_cloud.calls)
     result = pipeline.run_pipeline(selected_stage=stage, connection=cloud)
+    assert list(result["stages"]) == expected
+    assert downstream == (["processing", "training", "evaluation"] * 2 if stage == "all" else [])
     assert result["downloaded_bytes"] == 0
     assert result["cache_hits"] == (34 if files else 0) + (2 if records else 0)
     logs = "".join(path.read_text() for path in (tmp_path / "logs").rglob("*.log"))
