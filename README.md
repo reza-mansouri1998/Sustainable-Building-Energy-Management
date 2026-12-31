@@ -3,164 +3,188 @@
 [![CI](https://github.com/reza-mansouri1998/Sustainable-Building-Energy-Management/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/reza-mansouri1998/Sustainable-Building-Energy-Management/actions/workflows/ci.yml)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sustainable-building-energy-management.streamlit.app/)
 
-A data-driven approach to electricity forecasting, anomaly detection and sustainable energy management.
+## Overview
 
-This project studies historical energy measurements from the Honda R&D Europe office building. The goal is to understand normal electricity use and solar generation, identify unusual behaviour, and estimate the potential financial and environmental impact of the detected deviations.
+Looking at an electricity meter tells us how much electricity a building uses, but not whether that amount is normal. An office might be using more electricity than it needs, or its solar panels might be producing less than expected. Both can be hard to notice when we have thousands of meter readings.
 
-The project combines exploratory data analysis, time-series forecasting, anomaly detection, a reusable Python pipeline and an interactive Streamlit dashboard.
+For this project, I chose the **office building within the Honda R&D Europe site**, rather than studying the entire Honda site. My goal is to understand how this building uses energy, including its HVAC (heating, ventilation and air conditioning) systems, and find opportunities to reduce energy waste.
+
+I started with the electrical side of the building. I built a system that estimates how much electricity should normally be used or generated, compares that with the actual readings, and highlights unusual behaviour. It also estimates how much electricity, money and CO₂ emissions could be affected if those unusual deviations were corrected.
+
+The idea is to help someone responsible for the building answer three questions:
+
+- When and where is energy use different from what is expected?
+- How much could these differences matter in terms of energy, cost and emissions?
+- Which system should be checked first?
+
+The electrical part is complete. It covers office and lobby electricity use, ventilation electricity use and solar power generation. In the next part of this project, I plan to study **thermal energy for heating and cooling**, so that I can look at the building's HVAC system more fully.
 
 ## Live dashboard
 
-**[Open the deployed Streamlit application](https://sustainable-building-energy-management.streamlit.app/)**
+**[Try the Streamlit dashboard](https://sustainable-building-energy-management.streamlit.app/)**
 
-Explore the Honda R&D Europe office building's historical energy performance through five interactive pages: Overview, Forecasting, Anomalies, Impact and Evaluation. The application is deployed on Streamlit Community Cloud and reads saved analytical results; it does not retrain models or query Supabase during dashboard use.
+You can explore the results without downloading any code. The dashboard uses historical data, not live readings, and does not control the building.
 
-## Key results
+![Dashboard overview showing the estimated electricity, cost and CO₂ impact and unusual energy events](docs/images/dashboard-overview.webp)
 
-The main results below refer to the 2023 retrospective evaluation.
+## Main findings
 
-| Indicator | Result |
+Here is what I found when I analysed the 2023 data.
+
+| Result | 2023 |
 | --- | ---: |
-| Potential grid electricity reduction | 4,985.64 kWh |
-| Estimated wholesale electricity cost exposure | €598.25 |
-| Estimated grid-associated CO₂ | 1,985.62 kg |
-| Flagged 15-minute intervals | 3,621 |
-| Historical anomaly events | 876 |
+| Potential reduction in electricity bought from the grid | 4,985.6 kWh |
+| Estimated wholesale electricity cost impact | €598.25 |
+| Estimated CO₂ impact | 1,985.6 kg |
+| Unusual 15-minute readings flagged | 3,621 |
+| Unusual energy events | 876 |
 
-Ventilation contributes approximately 49% of the estimated grid electricity reduction, making it the first system worth investigating by energy impact.
+**Ventilation is the first system I would investigate.** It accounts for about 49% (2,452.5 kWh) of the estimated reduction in grid electricity use, more than any of the other systems studied.
 
-These are conditional estimates based on detected deviations, not measured savings or confirmed equipment faults.
+About 83.5% of the 2023 intervals passed the shared data-quality checks for the impact calculation. I did not estimate savings for the missing or unusable periods.
 
-## Data
+These numbers show potential savings, not savings that Honda has already achieved. An unusual reading is a reason to investigate, not proof that equipment is faulty or that energy was wasted.
 
-The main source is the [Honda R&D Europe building dataset](https://doi.org/10.5061/dryad.73n5tb363), published on Dryad. The analysis covers four electrical systems: office consumption, ventilation, lobby consumption and solar photovoltaic (PV) generation. The site grid meter is used to calculate the potential impact on imported electricity.
+## Data and building systems
 
-Building measurements, weather observations, wholesale electricity prices and carbon-intensity factors are retrieved through Supabase and stored in a local cache. The carbon factors represent direct fossil CO₂ associated with German electricity production, rather than marginal or lifecycle emissions.
+The main data source is the [Honda R&D Europe building dataset](https://doi.org/10.5061/dryad.73n5tb363), published on Dryad. I used historical data from 2018 to 2023, with measurements at 15-minute intervals.
 
-The analysis uses 15-minute intervals, with data-quality checks and explicit handling of missing observations. Data from 2018–2022 supports exploration and model development, with 2022 used for detailed model comparisons. The 2023 data is used for retrospective evaluation. Heating and cooling as thermal energy are outside the scope.
-
-## Methodology
-
-The research is organized into five notebooks, each answering a different question about the building.
-
-| Notebook | Purpose |
+| System | What I studied |
 | --- | --- |
-| [01 — Exploratory data analysis](notebooks/01_EDA.ipynb) | Understand consumption patterns, weather, missing data and measurement quality. |
-| [02 — Day-ahead forecasting](notebooks/02_day_ahead_forecasting.ipynb) | Develop and compare reference models for expected power. |
-| [03 — Anomaly detection](notebooks/03_Anomaly_Detection.ipynb) | Compare detectors, calibrate thresholds and identify unusual energy behaviour. |
-| [04 — Financial and environmental impact](notebooks/04_Financial_Environmental_Impact.ipynb) | Estimate potential energy, cost and CO₂ impacts. |
-| [05 — End-to-end evaluation](notebooks/05_End_to_End_Evaluation.ipynb) | Bring the results together, assess performance and identify investigation priorities. |
+| Office | Electricity consumed in the office area |
+| Lobby | Electricity consumed in the lobby |
+| Ventilation | Electricity used by the ventilation system |
+| Solar PV | Electricity generated by solar panels |
 
-### Forecasting
+In addition to these four systems, I used weather data, wholesale electricity prices, electricity carbon intensity (how much CO₂ is associated with each kWh of electricity), and readings from the site's grid meter. The grid meter helps make sure the estimated reduction in imported electricity does not exceed the amount actually imported at the site.
 
-The selected reference models estimate expected power for each system using historical information. Models were compared against a previous-week persistence baseline using chronological development periods.
+I used earlier data to explore the building and develop the models, with 2022 used for detailed model comparisons. I then evaluated the selected methods on historical data from 2023.
 
-| System | Selected reference | 2023 MAE (kW) | RMSE (kW) | R² |
+## Project workflow
+
+I used Supabase to store the data: the building and weather files are in Supabase Storage, and the electricity prices and carbon intensity are in PostgreSQL (SQL) tables. Python retrieves the files and queries the tables through Supabase's API, then saves a local copy of the data.
+
+```mermaid
+flowchart TD
+    A(["Start: Supabase"])
+    A --> B["SQL tables and Storage files"]
+    B --> C["Python data ingestion"]
+    C --> D["Local data cache"]
+    D --> E["Research: Jupyter notebooks"]
+    D --> F["Application: Python pipeline"]
+    E -. Model choices .-> F
+    F --> G["Clean data, forecast and detect anomalies"]
+    G --> H["Calculate impact and evaluate performance"]
+    H --> I["Save application results"]
+    I --> J(["End: Streamlit dashboard"])
+```
+
+The project has two parts. In the **research part**, I use Jupyter notebooks to understand the data, compare methods and decide which ones to use. In the **application part**, I implement those methods in a reusable Python pipeline. Both parts use the same source data, but run independently.
+
+The Streamlit app reads the saved results from the application pipeline. It does not need to run the notebooks, retrain the models or contact Supabase when someone opens the dashboard.
+
+## How I studied the building
+
+The research is divided into five notebooks, each covering one step.
+
+### 1. Understand the data
+
+[01 - Exploratory Data Analysis](notebooks/01_EDA.ipynb)
+
+Before building any models, I looked at how electricity use changes over the day, across different days of the week and over the year. I also checked the weather data, measurement quality and missing readings.
+
+This helped me understand what normal operation looks like and which measurements I could use in the rest of the project.
+
+### 2. Forecast expected electricity use and generation
+
+[02 - Day-Ahead Forecasting](notebooks/02_day_ahead_forecasting.ipynb)
+
+I compared different forecasting methods to estimate what the electricity readings should look like over the next day. I also compared them with a simple reference that uses readings from the previous week.
+
+The blue line in the dashboard shows the actual readings, and the dashed line shows the expected readings. The difference between the two is what I use to look for unusual behaviour.
+
+![Forecasting page comparing actual and expected power readings for one week](docs/images/dashboard-forecasting.webp)
+
+<details>
+<summary>Forecasting models and 2023 results</summary>
+
+| System | Selected model | MAE (kW) | RMSE (kW) | R² |
 | --- | --- | ---: | ---: | ---: |
 | Office | CatBoost | 1.671 | 2.996 | 0.927 |
-| Ventilation | Four-week median | 1.245 | 3.248 | 0.781 |
 | Lobby | Extra Trees | 0.687 | 0.998 | 0.836 |
-| Solar PV | Linear regression with non-negative coefficient | 3.821 | 8.379 | 0.974 |
+| Ventilation | Four-week median | 1.245 | 3.248 | 0.781 |
+| Solar PV | Linear regression (non-negative coefficient) | 3.821 | 8.379 | 0.974 |
 
-MAE and RMSE measure prediction error; lower values are better. R² describes how well predictions explain variation in measured power. These scores use each system's full usable 2023 cohort. The PV score includes night and low-light periods, so daylight performance is also evaluated separately in the notebooks and dashboard.
+MAE is the average size of the prediction error. RMSE gives more weight to large errors. For both, lower is better. R² indicates how much of the variation in the readings the model explains.
 
-The selected ventilation reference performed better during development, but the simpler weekly baseline had a lower MAE on matched 2023 observations. The PV reference uses delayed measured irradiance, not an issued day-ahead weather forecast.
+These scores use each system's usable 2023 readings. For ventilation, the previous-week reference had a lower MAE on matched 2023 readings than the model selected during development. For solar PV, the scores include night and low-light periods, and the model uses earlier measured sunlight rather than an actual day-ahead weather forecast.
 
-### Anomaly detection
+</details>
 
-Anomalies are identified by comparing measured and expected power. The analysis focuses on excess consumption and lower-than-expected solar generation.
+### 3. Find unusual energy behaviour
 
-| System | Selected detector |
+[03 - Anomaly Detection](notebooks/03_Anomaly_Detection.ipynb)
+
+An anomaly is a reading that is unusually different from what the system expects. I looked for cases where the office, lobby or ventilation consumed more electricity than expected, or the solar panels produced less than expected.
+
+I tested different detection methods and selected one for each system. Each reading covers 15 minutes. When several flagged readings occur in a row, I group them into one event so they are easier to investigate.
+
+In the screenshot below, the circles mark readings that were flagged as unusual.
+
+![Anomalies page showing actual and expected power with flagged readings marked by circles](docs/images/dashboard-anomalies.webp)
+
+### 4. Estimate the energy, financial and environmental impact
+
+[04 - Financial and Environmental Impact](notebooks/04_Financial_Environmental_Impact.ipynb)
+
+Finding unusual readings is useful, but I also wanted to understand how much they could matter. I converted the relevant power differences into energy (kWh) using the 15-minute intervals. I then used the site's grid readings to avoid counting the same potential reduction twice.
+
+I applied historical wholesale electricity prices and carbon intensity to estimate the possible cost and CO₂ impact. The cost estimate is not the building's actual electricity bill, and the carbon estimate is based on direct fossil CO₂ from German electricity production, not a measure of exactly how much CO₂ would be avoided.
+
+### 5. Check how well the system works
+
+[05 - End-to-End Evaluation](notebooks/05_End_to_End_Evaluation.ipynb)
+
+The original dataset does not tell us when equipment was actually faulty. To test the detection methods, I added known artificial anomalies to historical data and checked how many of them the models could find.
+
+| Metric | 2023 test result | What it means |
+| --- | ---: | --- |
+| Accuracy | 91.16% | Share of normal and abnormal readings classified correctly |
+| Precision | 89.49% | Share of flagged readings that were injected anomalies in the test |
+| Recall | 78.90% | Share of injected abnormal readings that were detected |
+| F1-score | 83.86% | A combined measure of precision and recall |
+
+The evaluation covers 9,781 test intervals across the four systems. The models detected about 79% of the injected abnormal intervals. The results are from an artificial anomaly test on historical data, not an actual equipment-fault test in the building.
+
+![Evaluation page showing accuracy, precision, recall and F1-score for the 2023 test](docs/images/dashboard-evaluation.webp)
+
+## Application and code
+
+After the research, I built a Python pipeline to repeat the analysis without having to run each notebook manually. It handles data ingestion, cleaning, forecasting, anomaly detection and evaluation, and saves the results used by the dashboard.
+
+| File or folder | What's inside |
 | --- | --- |
-| Office | Contextual Q99 residual threshold |
-| Ventilation | Global quantile threshold |
-| Lobby | DBSCAN-based novelty detection |
-| Solar PV | DBSCAN-based novelty detection |
+| [notebooks/](notebooks/) | The five research notebooks |
+| [src/sustainable_building_energy_management/](src/sustainable_building_energy_management/) | The Python pipeline and its main functions |
+| [artifacts/notebook_runs/](artifacts/notebook_runs/) | Saved notebook results |
+| [artifacts/application_runs/](artifacts/application_runs/) | Saved results used by the dashboard |
+| [app.py](app.py) | Streamlit dashboard |
+| [tests/](tests/) | Automated tests for the pipeline and dashboard |
+| [.github/workflows/ci.yml](.github/workflows/ci.yml) | GitHub Actions workflow |
 
-Detector selection uses synthetic anomaly scenarios and comparable calibration alert rates. Consecutive flagged intervals are grouped into events. The same selected detectors and historical flags are used throughout monitoring and impact estimation.
+Main tools: Python, SQL, Supabase, Jupyter, Pandas, Polars, NumPy, Scikit-learn, CatBoost, Plotly, Streamlit, Pytest and GitHub Actions.
 
-Because confirmed historical fault labels are unavailable, classification performance is evaluated using injected synthetic anomalies.
+## Run the project locally
 
-| Metric | 2023 synthetic benchmark |
-| --- | ---: |
-| Accuracy | 91.16% |
-| Precision | 89.49% |
-| Recall | 78.90% |
-| F1-score | 83.86% |
+You can use the [online dashboard](https://sustainable-building-energy-management.streamlit.app/) without installing anything. If you want to run the code, use Python 3.12 and open a terminal in the project folder.
 
-The scores are pooled across the four systems, using 9,781 evaluated intervals. They do not measure real-world equipment fault detection accuracy.
-
-### Financial and environmental impact
-
-Flagged power deviations are converted to energy using the 15-minute interval duration. Estimates are restricted to eligible observations and capped by measured grid imports to avoid double counting. Consumption reductions are allocated first, followed by potential PV recovery within the remaining grid import.
-
-Wholesale prices and carbon-intensity factors are then applied to the allocated energy. Alternative residual estimates are used to examine sensitivity to the assumptions. Missing periods are not extrapolated.
-
-## Project architecture
-
-```text
-Supabase → Local source cache
-                  |
-        +---------+---------+
-        |                   |
-   Research notebooks   Python package
-        |                   |
-   notebook_runs/       Ingestion
-                            |
-                        Processing
-                            |
-                         Training
-                            |
-                        Evaluation
-                            |
-                     application_runs/
-                            |
-                    Streamlit dashboard
-```
-
-The notebooks and Python package use the same source data but compute and save their results independently. The application does not execute notebooks or use notebook-generated models and predictions as inputs.
-
-The pipeline saves stage manifests with artifact checksums and upstream references. The dashboard verifies the relevant manifests and file checksums before displaying results. Logging records execution stages, runtime and memory usage.
-
-## Project structure
-
-```text
-.
-├── .github/workflows/ci.yml
-├── .streamlit/config.toml
-├── notebooks/                     # Research and model development
-├── src/sustainable_building_energy_management/
-│   ├── ingestion/                  # Supabase access and local cache
-│   ├── processing/                 # Cleaning, validation and features
-│   ├── training/                   # Forecasting and anomaly detection
-│   ├── evaluation/                 # Performance and impact estimates
-│   ├── pipeline/                   # End-to-end execution
-│   └── utils/                      # Logging and error handling
-├── scripts/                       # Data management scripts
-├── tests/                         # Package and dashboard tests
-├── artifacts/                     # Saved research and application results
-├── app.py                         # Streamlit dashboard
-├── .env.example
-├── .gitattributes
-├── .gitignore
-├── requirements.txt
-├── setup.py
-└── README.md
-```
-
-Local data, logs, private credentials, temporary experiments and large trained model binaries are not required in the public repository. The pipeline can regenerate the analytical outputs when the source data is available.
-
-## Getting started
-
-Use Python 3.12. Run the commands from the project root.
-
-### 1. Install the project
+### Install and open the dashboard
 
 ```bash
 python -m venv venv
 ```
 
-Activate the virtual environment:
+Activate the environment:
 
 ```cmd
 :: Windows Command Prompt
@@ -178,97 +202,41 @@ Install the dependencies and the local package:
 python -m pip install -r requirements.txt
 python -m pip install -e .
 python -m pip check
-```
-
-### 2. Run the Streamlit dashboard
-
-The [deployed dashboard](https://sustainable-building-energy-management.streamlit.app/) can be opened in a browser without installing the project locally. To run it locally, use the following command. If the completed dashboard artifacts are already available, no cloud connection or model training is needed.
-
-```bash
 python -m streamlit run app.py
 ```
 
-The dashboard opens in the browser, normally at `http://localhost:8501`. It has five pages:
+Open [localhost:8501](http://localhost:8501) if the browser does not open automatically. The saved application results are required, but a Supabase connection is not needed to view them.
 
-- **Overview:** key indicators, system comparison and investigation priorities.
-- **Forecasting:** actual and expected power, model performance and baseline comparison.
-- **Anomalies:** flagged intervals, events and date-based exploration.
-- **Impact:** estimated energy, cost and CO₂ impacts by system and month.
-- **Evaluation:** synthetic classification metrics, confusion matrices and coverage.
+### Run the full analysis (optional)
 
-The dashboard is read-only. Changing a filter does not train models, contact Supabase or overwrite analytical results.
-
-### 3. Regenerate the analytical results (optional)
-
-For data retrieval, configure access to the project’s Supabase source using the settings documented in `.env.example`. The relevant environment variables are `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. A compatible source cache or access to the configured datasets is required. Never commit private credentials.
-
-Run the full pipeline:
+To retrieve the original data again, configure Supabase using [.env.example](.env.example). The settings are `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. You need access to the configured datasets or a complete compatible local cache. Do not commit credentials.
 
 ```bash
 python -m sustainable_building_energy_management.pipeline.end_to_end_pipeline --stage all
 ```
 
-Individual stages can also be run in order:
+The four stages can also be run separately in this order: `ingestion`, `processing`, `training`, `evaluation`. Each stage needs the results of the previous stages.
+
+The research notebooks can be run separately in order from 01 to 05 using the same source data.
+
+### Tests and deployment
 
 ```bash
-python -m sustainable_building_energy_management.pipeline.end_to_end_pipeline --stage ingestion
-python -m sustainable_building_energy_management.pipeline.end_to_end_pipeline --stage processing
-python -m sustainable_building_energy_management.pipeline.end_to_end_pipeline --stage training
-python -m sustainable_building_energy_management.pipeline.end_to_end_pipeline --stage evaluation
-```
-
-Each downstream stage requires the completed upstream artifacts. Use `--help` to see additional options, including refreshing source data and exporting synthetic benchmark evidence.
-
-To reproduce the research separately, make the same source cache available and execute notebooks 01–05 in order.
-
-## Testing and CI/CD
-
-The project uses pytest for the computational package and Streamlit's `AppTest` for dashboard functionality. The standard test suite covers the analytical pipeline and dashboard; three optional notebook parity tests require the local source cache and notebook artifacts.
-
-```bash
-# Standard package and dashboard tests
 python -m pytest tests/ -q
-
-# Dashboard tests only
-python -m pytest tests/test_app.py -v
 ```
 
-The dashboard success-path tests require the completed application artifacts. Error-path tests use isolated temporary files. Real-data notebook parity tests are optional and require the complete source cache and notebook artifacts.
+[GitHub Actions](https://github.com/reza-mansouri1998/Sustainable-Building-Energy-Management/actions/workflows/ci.yml) automatically checks the Python pipeline, dependencies and dashboard when changes are pushed or a pull request is opened against `main`. It also checks that the tests do not change the saved dashboard files. Optional notebook tests need the local research data and are not run in CI.
 
-The [GitHub Actions CI workflow](https://github.com/reza-mansouri1998/Sustainable-Building-Energy-Management/actions/workflows/ci.yml) runs on pushes and pull requests to `main`, and can also be started manually. It uses Python 3.12, installs the dependencies and local package, checks dependency consistency, runs the pipeline tests, verifies that the tests did not modify saved dashboard artifacts, and runs the Streamlit dashboard tests. Optional notebook parity tests remain disabled in CI because they require local research data.
+The dashboard is hosted on Streamlit Community Cloud using the `main` branch, `app.py`, Python 3.12 and `requirements.txt`. It checks the saved results and their file checksums before displaying them. No cloud credentials are required for viewing the saved results.
 
-## Deployment
+## What comes next
 
-The dashboard is deployed on **Streamlit Community Cloud** and is available at [sustainable-building-energy-management.streamlit.app](https://sustainable-building-energy-management.streamlit.app/).
+So far, the project focuses on the electrical side of energy management. My next step is to study the thermal energy used for heating and cooling in the same office building and bring those results together with the electrical analysis.
 
-| Deployment setting | Value |
-| --- | --- |
-| Repository | `reza-mansouri1998/Sustainable-Building-Energy-Management` |
-| Branch | `main` |
-| Main file | `app.py` |
-| Python version | 3.12 |
-| Dependencies | `requirements.txt` |
-| Secrets | Not required for the saved-results dashboard |
+With more data, it would also be useful to check the alerts against actual maintenance and equipment fault records. This would help distinguish real energy waste and equipment problems from normal changes in how the building is used.
 
-The hosted application uses the committed stage manifests and saved analytical results under `artifacts/application_runs/`. Keep these files byte-for-byte unchanged unless regenerating a consistent set of pipeline results, because the dashboard validates their checksums. No local source cache or trained model binaries are required to view the dashboard.
+The aim is to move towards a more complete energy study of the office building, including HVAC.
 
-To reproduce the deployment, sign in at [Streamlit Community Cloud](https://share.streamlit.io/), select the repository, branch and entrypoint above, choose Python 3.12 in the advanced settings, and deploy. Supabase access is only needed when retrieving data to regenerate the analytical results.
+## Data source
 
-## Limitations
-
-- The 2023 evaluation is retrospective, not a prospective test on unseen future data.
-- Synthetic anomaly labels are not confirmed historical equipment faults.
-- PV predictions depend on delayed measured weather rather than issued day-ahead weather forecasts.
-- Missing or unsuitable measurements reduce usable coverage and are not extrapolated.
-- Energy and cost estimates are potential impacts, not verified savings or electricity bill reductions. Carbon estimates are not marginal avoided emissions.
-- This is a historical analysis and decision-support dashboard, not a live building control system.
-
-## Tools
-
-Python · Pandas · NumPy · Polars · PyArrow · Scikit-learn · CatBoost · Plotly · Streamlit · Supabase · Pytest · GitHub Actions
-
-## Data acknowledgement
-
-Building data: [Honda R&D Europe dataset, Dryad](https://doi.org/10.5061/dryad.73n5tb363).
-
-The original data and external factors remain subject to their respective source terms. This repository documents the analysis and its implementation.
+[Honda R&D Europe building dataset (Dryad)](https://doi.org/10.5061/dryad.73n5tb363). The original datasets and external energy factors remain subject to their own source terms.
