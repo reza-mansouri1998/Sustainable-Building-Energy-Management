@@ -1,10 +1,19 @@
 # Sustainable Building Energy Management
 
+[![CI](https://github.com/reza-mansouri1998/Sustainable-Building-Energy-Management/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/reza-mansouri1998/Sustainable-Building-Energy-Management/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sustainable-building-energy-management.streamlit.app/)
+
 A data-driven approach to electricity forecasting, anomaly detection and sustainable energy management.
 
 This project studies historical energy measurements from the Honda R&D Europe office building. The goal is to understand normal electricity use and solar generation, identify unusual behaviour, and estimate the potential financial and environmental impact of the detected deviations.
 
 The project combines exploratory data analysis, time-series forecasting, anomaly detection, a reusable Python pipeline and an interactive Streamlit dashboard.
+
+## Live dashboard
+
+**[Open the deployed Streamlit application](https://sustainable-building-energy-management.streamlit.app/)**
+
+Explore the Honda R&D Europe office building's historical energy performance through five interactive pages: Overview, Forecasting, Anomalies, Impact and Evaluation. The application is deployed on Streamlit Community Cloud and reads saved analytical results; it does not retrain models or query Supabase during dashboard use.
 
 ## Key results
 
@@ -173,7 +182,7 @@ python -m pip check
 
 ### 2. Run the Streamlit dashboard
 
-If the completed dashboard artifacts are already available, no cloud connection or model training is needed.
+The [deployed dashboard](https://sustainable-building-energy-management.streamlit.app/) can be opened in a browser without installing the project locally. To run it locally, use the following command. If the completed dashboard artifacts are already available, no cloud connection or model training is needed.
 
 ```bash
 python -m streamlit run app.py
@@ -214,7 +223,7 @@ To reproduce the research separately, make the same source cache available and e
 
 ## Testing and CI/CD
 
-The project uses pytest for the computational package and Streamlit's `AppTest` for dashboard functionality. The last reported local standard test run passed **152 tests**, with three optional notebook parity tests skipped. The three parity tests also passed in a separate local run.
+The project uses pytest for the computational package and Streamlit's `AppTest` for dashboard functionality. The standard test suite covers the analytical pipeline and dashboard; three optional notebook parity tests require the local source cache and notebook artifacts.
 
 ```bash
 # Standard package and dashboard tests
@@ -226,7 +235,24 @@ python -m pytest tests/test_app.py -v
 
 The dashboard success-path tests require the completed application artifacts. Error-path tests use isolated temporary files. Real-data notebook parity tests are optional and require the complete source cache and notebook artifacts.
 
-The GitHub Actions workflow installs the project on Python 3.12 and runs the standard test suite on pushes and pull requests to `main`. Streamlit Community Cloud is the intended deployment target, using `app.py` and the selected saved application artifacts. A public deployment URL can be added here after deployment is verified.
+The [GitHub Actions CI workflow](https://github.com/reza-mansouri1998/Sustainable-Building-Energy-Management/actions/workflows/ci.yml) runs on pushes and pull requests to `main`, and can also be started manually. It uses Python 3.12, installs the dependencies and local package, checks dependency consistency, runs the pipeline tests, verifies that the tests did not modify saved dashboard artifacts, and runs the Streamlit dashboard tests. Optional notebook parity tests remain disabled in CI because they require local research data.
+
+## Deployment
+
+The dashboard is deployed on **Streamlit Community Cloud** and is available at [sustainable-building-energy-management.streamlit.app](https://sustainable-building-energy-management.streamlit.app/).
+
+| Deployment setting | Value |
+| --- | --- |
+| Repository | `reza-mansouri1998/Sustainable-Building-Energy-Management` |
+| Branch | `main` |
+| Main file | `app.py` |
+| Python version | 3.12 |
+| Dependencies | `requirements.txt` |
+| Secrets | Not required for the saved-results dashboard |
+
+The hosted application uses the committed stage manifests and saved analytical results under `artifacts/application_runs/`. Keep these files byte-for-byte unchanged unless regenerating a consistent set of pipeline results, because the dashboard validates their checksums. No local source cache or trained model binaries are required to view the dashboard.
+
+To reproduce the deployment, sign in at [Streamlit Community Cloud](https://share.streamlit.io/), select the repository, branch and entrypoint above, choose Python 3.12 in the advanced settings, and deploy. Supabase access is only needed when retrieving data to regenerate the analytical results.
 
 ## Limitations
 
